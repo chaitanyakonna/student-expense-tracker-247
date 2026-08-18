@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Student Expense Tracker 24/7</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-art">
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="brand-mark">24/7</div>
+      <h1>Student Expense<br><span>Tracker</span></h1>
+      <p>A premium financial workspace for students — track today, understand tomorrow.</p>
+      <div class="feature-pills"><span>Live Insights</span><span>Smart History</span><span>Secure Login</span></div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-tabs"><button class="tab active" data-auth="login">Sign In</button><button class="tab" data-auth="register">Create Account</button></div>
+      <form id="loginForm" class="auth-form">
+        <div class="eyebrow">WELCOME BACK</div><h2>Sign in to your workspace</h2><p class="muted">Use your student account or administrator account.</p>
+        <label>Email<input id="loginEmail" type="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="loginPassword" type="password" placeholder="••••••••" required></label>
+        <button class="primary wide">Enter Dashboard <span>→</span></button>
+        <div class="demo-box"><b>Admin demo</b><br>admin@247.local / Admin@247</div>
+        <p id="loginMsg" class="form-msg"></p>
+      </form>
+      <form id="registerForm" class="auth-form hidden">
+        <div class="eyebrow">NEW STUDENT</div><h2>Create your account</h2><p class="muted">Your personal expense workspace is ready in seconds.</p>
+        <label>Full name<input id="regName" type="text" placeholder="Your name" required></label>
+        <label>Email<input id="regEmail" type="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="regPassword" type="password" placeholder="At least 6 characters" required minlength="6"></label>
+        <button class="primary wide">Create Account <span>→</span></button>
+        <p id="registerMsg" class="form-msg"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="mainApp" class="hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="mini-logo">24</div><div><b>Expense Tracker</b><small>24/7 workspace</small></div></div>
+      <nav id="nav">
+        <button class="nav-item active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+        <button class="nav-item" data-page="expenses">▤ <span>Expenses</span></button>
+        <button class="nav-item" data-page="analytics">◒ <span>Analytics</span></button>
+        <button class="nav-item" data-page="history">◷ <span>History Window</span></button>
+        <button class="nav-item" data-page="sources">₹ <span>Budget Sources</span></button>
+        <button class="nav-item admin-only" data-page="admin">♙ <span>Admin Center</span></button>
+      </nav>
+      <div class="side-bottom">
+        <button id="themeBtn" class="nav-item">◐ <span>Theme</span></button>
+        <button id="logoutBtn" class="nav-item danger-nav">↪ <span>Logout</span></button>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div><div class="eyebrow" id="pageEyebrow">OVERVIEW</div><h2 id="pageTitle">Dashboard</h2></div>
+        <div class="top-actions"><button id="quickAdd" class="primary small">＋ Add Expense</button><div class="profile"><div id="avatar">S</div><div><b id="userName">Student</b><small id="userRole">STUDENT</small></div></div></div>
+      </header>
+
+      <main id="content" class="content">
+        <section id="page-dashboard" class="page"></section>
+        <section id="page-expenses" class="page hidden"></section>
+        <section id="page-analytics" class="page hidden"></section>
+        <section id="page-history" class="page hidden"></section>
+        <section id="page-sources" class="page hidden"></section>
+        <section id="page-admin" class="page hidden"></section>
+      </main>
+    </section>
+  </div>
+
+  <div id="windowLayer"></div>
+  <div id="toast"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
